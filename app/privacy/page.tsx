@@ -39,7 +39,7 @@ export default function PrivacyPage() {
               isn&rsquo;t clear, email{" "}
               <a
                 href="mailto:feedback@therexxapp.com"
-                className="text-[var(--rexx-blue)] underline underline-offset-2 hover:opacity-80"
+                className="text-foreground underline underline-offset-2 hover:opacity-80"
               >
                 feedback@therexxapp.com
               </a>
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
                 href="https://firebase.google.com/support/privacy"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="text-[var(--rexx-blue)] underline underline-offset-2 hover:opacity-80"
+                className="text-foreground underline underline-offset-2 hover:opacity-80"
               >
                 Firebase Privacy and Security policies
               </a>
@@ -207,7 +207,7 @@ export default function PrivacyPage() {
               Questions or concerns? Email{" "}
               <a
                 href="mailto:feedback@therexxapp.com"
-                className="text-[var(--rexx-blue)] underline underline-offset-2 hover:opacity-80"
+                className="text-foreground underline underline-offset-2 hover:opacity-80"
               >
                 feedback@therexxapp.com
               </a>

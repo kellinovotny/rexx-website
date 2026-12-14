@@ -1,11 +1,19 @@
 import type { Metadata } from 'next'
-import { Manrope, Geist_Mono } from 'next/font/google'
+import { Manrope, Gabarito, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 const manrope = Manrope({
   subsets: ["latin"],
   variable: '--font-manrope',
+})
+
+// Display face, matching the app: RexxFont.swift uses Gabarito for the lines that
+// carry Rexx's voice (Home greeting, capture prompt) and Manrope for everything else.
+const gabarito = Gabarito({
+  subsets: ["latin"],
+  weight: ["500", "800"],
+  variable: '--font-gabarito',
 })
 
 // globals.css already points --font-mono at 'Geist Mono' but it was never loaded.
@@ -49,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${manrope.variable} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${manrope.variable} ${gabarito.variable} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

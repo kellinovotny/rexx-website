@@ -1,104 +1,164 @@
 "use client"
 
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { Star } from "lucide-react"
+import { ArrowLeft, ArrowRight, Star } from "lucide-react"
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel"
+import type { AppReview } from "@/lib/reviews"
 
-const reviews = [
-  {
-    title: "Great app",
-    body: "I absolutely love this app. It's become my go-to place for keeping track of everything I want to read and watch. Being able to save books, movies, and TV shows all in one spot makes life so much easier, especially when I come across recommendations and don't want to forget them.",
-    author: "Chicken927",
-    date: "6d ago",
-  },
-  {
-    title: "Such an awesome app!",
-    body: "I've been using Rexx and it's quickly become one of my favorite apps. It's such a simple but powerful idea, having one place to store all the books, movies, and shows you want to remember. No more forgetting titles or scrambling to recall that one great recommendation.",
-    author: "Titanleeking",
-    date: "6d ago",
-  },
-  {
-    title: "Start remembering and organizing",
-    body: "Rexx is a fantastic app that allows you to save and categorize all your recommendations. It also lets you customize and build your own categories. It's intuitive and very easy to navigate.",
-    author: "Izzygeraci",
-    date: "Feb 20",
-  },
-]
+function formatMonth(iso: string) {
+  const d = new Date(`${iso}T12:00:00Z`)
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+}
 
-function ReviewCard({
-  title,
-  body,
-  author,
-  date,
-  index,
-}: {
-  title: string
-  body: string
-  author: string
-  date: string
-  index: number
-}) {
+// Long reviews are capped at five lines so one essay doesn't stretch every card
+// in the row; "Read more" opens that card in place.
+function ReviewCard({ review }: { review: AppReview }) {
+  const bodyRef = useRef<HTMLParagraphElement>(null)
+  const [expanded, setExpanded] = useState(false)
+  const [overflows, setOverflows] = useState(false)
+
+  useLayoutEffect(() => {
+    const el = bodyRef.current
+    if (!el) return
+    const check = () => setOverflows(el.scrollHeight > el.clientHeight + 1)
+    check()
+    const observer = new ResizeObserver(check)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.15 }}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className="flex flex-col p-7 bg-card rounded-2xl border border-border/50 shadow-sm hover:shadow-lg transition-shadow"
-    >
-      <div className="flex gap-0.5 mb-4">
-        {[...Array(5)].map((_, i) => (
-          <Star key={i} className="w-4 h-4 fill-rexx-orange text-rexx-orange" />
+    <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_12px_32px_-20px_rgba(28,28,30,0.3)]">
+      <div className="mb-4 flex gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
+        {Array.from({ length: 5 }, (_, i) => (
+          <Star
+            key={i}
+            className={`h-4 w-4 ${i < review.rating ? "fill-rexx-orange text-rexx-orange" : "text-border"}`}
+            aria-hidden
+          />
         ))}
       </div>
-      <h3 className="text-lg font-semibold text-foreground mb-3 tracking-tight">
-        {title}
-      </h3>
-      <p className="text-[15px] text-muted-foreground leading-relaxed mb-6 flex-1">
-        {body}
-      </p>
-      <div className="pt-4 border-t border-border/50">
-        <p className="text-sm font-medium text-foreground">{author}</p>
-        <p className="text-xs text-muted-foreground/70 mt-0.5">{date}</p>
+      <h3 className="mb-3 text-lg font-semibold tracking-tight text-foreground">{review.title}</h3>
+      <div className="mb-6 flex-1">
+        <p
+          ref={bodyRef}
+          className={`text-[15px] leading-relaxed text-muted-foreground ${expanded ? "" : "line-clamp-5"}`}
+        >
+          {review.body}
+        </p>
+        {(overflows || expanded) && (
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="mt-2 text-sm font-semibold text-rexx-ink underline decoration-rexx-orange decoration-2 underline-offset-4"
+          >
+            {expanded ? "Show less" : "Read more"}
+          </button>
+        )}
       </div>
-    </motion.div>
+      <div className="border-t border-border pt-4">
+        <p className="text-sm font-medium text-foreground">{review.author}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">App Store review · {formatMonth(review.date)}</p>
+      </div>
+    </article>
   )
 }
 
-export function Reviews() {
+function ArrowButton({
+  direction,
+  disabled,
+  onClick,
+}: {
+  direction: "prev" | "next"
+  disabled: boolean
+  onClick: () => void
+}) {
+  const Icon = direction === "prev" ? ArrowLeft : ArrowRight
   return (
-    <section className="py-24 px-6 overflow-hidden">
-      <div className="container mx-auto max-w-6xl">
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={direction === "prev" ? "Previous reviews" : "Next reviews"}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-rexx-ink transition-[background-color,opacity,transform] hover:bg-rexx-cream active:scale-95 disabled:pointer-events-none disabled:opacity-35"
+    >
+      <Icon className="h-5 w-5" strokeWidth={1.75} />
+    </button>
+  )
+}
+
+export function Reviews({ reviews }: { reviews: AppReview[] }) {
+  const [api, setApi] = useState<CarouselApi>()
+  const [canPrev, setCanPrev] = useState(false)
+  const [canNext, setCanNext] = useState(false)
+
+  useEffect(() => {
+    if (!api) return
+    const update = () => {
+      setCanPrev(api.canScrollPrev())
+      setCanNext(api.canScrollNext())
+    }
+    update()
+    api.on("select", update)
+    api.on("reInit", update)
+    return () => {
+      api.off("select", update)
+      api.off("reInit", update)
+    }
+  }, [api])
+
+  // Arrows only when there's more than fits on screen.
+  const showArrows = canPrev || canNext
+
+  return (
+    <section className="overflow-hidden px-6 py-24">
+      <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-14"
+          className="mb-10 flex items-end justify-between gap-6"
         >
-          <div className="inline-flex items-center gap-2 mb-5">
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-4 h-4 fill-rexx-orange text-rexx-orange"
-                />
-              ))}
+          <div>
+            <div className="mb-4 inline-flex items-center gap-2">
+              <div className="flex gap-0.5" aria-hidden>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-rexx-orange text-rexx-orange" />
+                ))}
+              </div>
+              <span className="text-sm font-medium text-muted-foreground">5.0 from 34 ratings on the App Store</span>
             </div>
-            <span className="text-sm font-medium text-muted-foreground">
-              5.0 from 28 reviews on the App Store
-            </span>
+            <h2 className="font-display text-4xl font-extrabold tracking-[-0.02em] text-rexx-heading md:text-5xl">
+              What people are saying.
+            </h2>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-            What people are saying.
-          </h2>
+          {showArrows && (
+            <div className="hidden shrink-0 gap-3 sm:flex">
+              <ArrowButton direction="prev" disabled={!canPrev} onClick={() => api?.scrollPrev()} />
+              <ArrowButton direction="next" disabled={!canNext} onClick={() => api?.scrollNext()} />
+            </div>
+          )}
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {reviews.map((review, i) => (
-            <ReviewCard key={i} {...review} index={i} />
-          ))}
-        </div>
+        <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="App Store reviews">
+          <CarouselContent className="-ml-6">
+            {reviews.map((review) => (
+              <CarouselItem key={`${review.author}-${review.date}`} className="basis-[88%] pl-6 sm:basis-1/2 lg:basis-1/3">
+                <ReviewCard review={review} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+
+        {/* On phones the arrows sit under the cards, where a thumb is; swiping works too. */}
+        {showArrows && (
+          <div className="mt-6 flex justify-center gap-3 sm:hidden">
+            <ArrowButton direction="prev" disabled={!canPrev} onClick={() => api?.scrollPrev()} />
+            <ArrowButton direction="next" disabled={!canNext} onClick={() => api?.scrollNext()} />
+          </div>
+        )}
       </div>
     </section>
   )

@@ -59,7 +59,7 @@ export default function TermsPage() {
                 If something is unclear, email{" "}
                 <a
                   href="mailto:feedback@therexxapp.com"
-                  className="text-[var(--rexx-blue)] underline underline-offset-2 hover:opacity-80"
+                  className="text-foreground underline underline-offset-2 hover:opacity-80"
                 >
                   feedback@therexxapp.com
                 </a>
@@ -166,7 +166,7 @@ export default function TermsPage() {
               terms and privacy policies. See the{" "}
               <Link
                 href="/privacy"
-                className="text-[var(--rexx-blue)] underline underline-offset-2 hover:opacity-80"
+                className="text-foreground underline underline-offset-2 hover:opacity-80"
               >
                 Privacy Policy
               </Link>{" "}
@@ -241,7 +241,7 @@ export default function TermsPage() {
               Questions about these terms? Email{" "}
               <a
                 href="mailto:feedback@therexxapp.com"
-                className="text-[var(--rexx-blue)] underline underline-offset-2 hover:opacity-80"
+                className="text-foreground underline underline-offset-2 hover:opacity-80"
               >
                 feedback@therexxapp.com
               </a>

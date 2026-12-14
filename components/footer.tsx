@@ -5,7 +5,7 @@ import Link from "next/link"
 
 export function Footer() {
   return (
-    <footer className="py-12 px-6 border-t border-border/50">
+    <footer className="py-12 px-6 border-t border-border">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0 }}
@@ -38,7 +38,16 @@ export function Footer() {
 
           {/* Copyright */}
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Rexx. All rights reserved.
+            &copy; {new Date().getFullYear()} Rexx. Designed and built by{" "}
+            <a
+              href="https://builds.kellinovotny.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-rexx-ink underline decoration-border underline-offset-4 hover:decoration-rexx-ink"
+            >
+              Kelli Novotny
+            </a>
+            .
           </p>
         </motion.div>
       </div>
