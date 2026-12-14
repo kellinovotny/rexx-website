@@ -4,107 +4,62 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { QRCodeSVG } from "qrcode.react"
 import { APP_STORE_URL } from "@/lib/links"
+import { RexxPlusScene } from "@/components/rexx-mascot"
 
 export function FinalCTA() {
   return (
-    <section className="py-24 px-6 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0">
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-to-br from-rexx-blue/10 via-rexx-orange/5 to-transparent blur-3xl"
-          animate={{
-            scale: [1, 1.1, 1],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
-      </div>
-
-      <div className="container mx-auto max-w-4xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="text-center"
-        >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight text-balance">
-            Ready to remember everything?
-          </h2>
-          
-          <p className="mt-6 text-xl text-muted-foreground max-w-xl mx-auto">
-            Rated 5.0 ★ by early users. Free, no account required.
-          </p>
-          
-          <motion.div
-            className="mt-10 flex items-center justify-center gap-6"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
+    <section className="bg-rexx-brown px-6 py-24 lg:py-28" aria-labelledby="cta-title">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        // One centred column with the fox at the top, rising into view above the headline.
+        className="relative mx-auto max-w-3xl overflow-hidden rounded-[32px] bg-rexx-chocolate text-center shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] ring-1 ring-white/5"
+      >
+        {/* overflow-hidden on this strip is the line the fox rises from. */}
+        <div className="flex justify-center overflow-hidden pt-10 lg:pt-12">
+          <RexxPlusScene className="w-[88px] lg:w-[104px]" />
+        </div>
+        <div className="px-8 pt-5 pb-14 lg:px-16 lg:pb-16">
+          <h2
+            id="cta-title"
+            className="font-display text-4xl font-extrabold tracking-[-0.02em] text-white text-balance md:text-5xl"
           >
+            {/* Orange marks the recommendation itself, same as Emma and The Pitt in the hero. */}
+            Save <span className="text-rexx-orange">the next one</span>.
+          </h2>
+          <p className="mx-auto mt-4 max-w-md text-lg text-rexx-cream/75">
+            Someone&rsquo;s going to tell you about something good this week. Free to start, no account, no ads.
+          </p>
+
+          <div className="mt-9 flex items-center justify-center gap-6">
             <a
+              data-app-store-cta
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block transition duration-300 ease-out hover:opacity-90 hover:-translate-y-1"
+              className="inline-block rounded-[10px] transition duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rexx-orange"
             >
-              <Image
-                src="/app-store-badge.svg"
-                alt="Download on the App Store"
-                width={200}
-                height={67}
-                className="h-16 w-auto"
-              />
+              <Image src="/app-store-badge.svg" alt="Download Rexx on the App Store" width={180} height={60} className="h-14 w-auto" />
             </a>
-
-            <div className="hidden lg:flex items-center gap-4">
-              <div className="h-14 w-px bg-border" />
-              <div className="flex flex-col items-center gap-1.5">
-                <div className="p-2 bg-card rounded-lg border border-border/50 shadow-sm">
-                  <QRCodeSVG
-                    value={APP_STORE_URL}
-                    size={64}
-                    bgColor="transparent"
-                    fgColor="#1a1a1a"
-                    level="M"
-                    marginSize={2}
-                  />
+            <div className="hidden items-center gap-4 lg:flex">
+              <div className="h-12 w-px bg-white/15" />
+              <div className="flex items-center gap-3 text-left">
+                <div className="rounded-lg bg-white p-1.5">
+                  <QRCodeSVG value={APP_STORE_URL} size={52} bgColor="transparent" fgColor="#1c1c1e" level="M" marginSize={1} />
                 </div>
-                <p className="text-[10px] text-muted-foreground tracking-wider font-medium uppercase">
+                <p className="text-xs leading-snug text-rexx-cream/70">
                   Scan to install
+                  <br />
+                  on your iPhone
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
+        </div>
 
-          {/* Trust indicators */}
-          <motion.div
-            className="mt-12 flex flex-wrap justify-center gap-8 text-sm text-muted-foreground"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-          >
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-rexx-mint" />
-              Free to download
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-rexx-blue" />
-              No account required
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-rexx-orange" />
-              Privacy-first
-            </span>
-          </motion.div>
-        </motion.div>
-      </div>
+      </motion.div>
     </section>
   )
 }

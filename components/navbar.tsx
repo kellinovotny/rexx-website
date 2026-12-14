@@ -1,42 +1,91 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Apple } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
+import { RexxMark } from "@/components/rexx-mascot"
+import { APP_STORE_URL } from "@/lib/links"
 
+// Sticky bar, visible from the start: a shade darker than the hero with a hairline
+// edge so it reads as a bar even over the chocolate. It compacts once you scroll.
+// Solid, not glass: it passes over cover art further down, and glass over imagery
+// muddies it.
+// The mark is the fox with its live collar (paw medallion), from the RexxPlus frame in Figma.
+//
+// "Get the app" only appears when none of the page's own App Store buttons (marked
+// data-app-store-cta) is on screen, so there's one main action in view at a time.
 export function Navbar() {
-  return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
-    >
-      <div className="container mx-auto max-w-6xl">
-        <div className="flex items-center justify-between bg-card/80 backdrop-blur-xl rounded-2xl px-6 py-3 border border-border/50 shadow-sm">
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Image 
-              src="/rexx-logo.svg" 
-              alt="Rexx" 
-              width={120} 
-              height={50} 
-              className="h-10 w-auto"
-            />
-          </Link>
+  const [scrolled, setScrolled] = useState(false)
+  const [ctaOnScreen, setCtaOnScreen] = useState(true)
 
-          {/* CTA */}
-          <Button 
-            size="sm"
-            className="rounded-full px-4 py-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll("[data-app-store-cta]"))
+    if (!targets.length) return
+    const visible = new Set<Element>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target)
+        else visible.delete(e.target)
+      }
+      setCtaOnScreen(visible.size > 0)
+    })
+    targets.forEach((t) => observer.observe(t))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-40 border-b border-rexx-cream/10 bg-[#1a0c06] transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""
+      }`}
+    >
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between px-6 transition-[height] duration-300 ${
+          scrolled ? "h-16" : "h-20"
+        }`}
+      >
+        <Link href="/" className="group flex items-center gap-3" aria-label="Rexx home">
+          <RexxMark
+            className={`origin-bottom transition-[height,transform] duration-300 group-hover:-rotate-6 ${
+              scrolled ? "h-11" : "h-14"
+            }`}
+          />
+          <span className="font-display text-2xl font-extrabold tracking-[-0.02em] text-white">Rexx</span>
+        </Link>
+
+        <nav className="flex items-center gap-6">
+          <a
+            href="#how-its-built"
+            className="hidden text-sm font-medium text-rexx-cream/75 transition-colors hover:text-white sm:inline"
           >
-            <Apple className="mr-1.5 h-4 w-4" />
-            <span className="hidden sm:inline">Download</span>
-          </Button>
-        </div>
+            How it&rsquo;s built
+          </a>
+          <AnimatePresence>
+            {!ctaOnScreen && (
+              <motion.a
+                key="get-app"
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: -6, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.9 }}
+                transition={{ type: "spring", stiffness: 420, damping: 26 }}
+                className="rounded-full bg-rexx-orange px-4 py-2 text-sm font-bold text-rexx-chocolate transition-colors hover:bg-rexx-fox focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Get the app
+              </motion.a>
+            )}
+          </AnimatePresence>
+        </nav>
       </div>
-    </motion.nav>
+    </header>
   )
 }

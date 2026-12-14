@@ -13,10 +13,10 @@ export function OriginStory() {
           transition={{ duration: 0.8 }}
           className="relative"
         >
-          <div className="relative bg-card rounded-3xl p-10 md:p-14 border border-border/50 shadow-sm">
+          <div className="relative bg-card rounded-3xl p-10 md:p-14 border border-border">
             {/* Decorative quote mark - overlaying top-left corner */}
             <motion.span 
-              className="absolute -top-6 -left-4 md:-top-8 md:-left-6 text-8xl md:text-9xl text-rexx-blue/20 font-serif select-none leading-none"
+              className="absolute -top-6 -left-4 md:-top-8 md:-left-6 text-8xl md:text-9xl text-rexx-orange font-display select-none leading-none"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -24,7 +24,7 @@ export function OriginStory() {
             >
               &ldquo;
             </motion.span>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold tracking-[-0.02em] text-rexx-heading mb-6">
               Why I built Rexx
             </h2>
             
@@ -34,7 +34,7 @@ export function OriginStory() {
               </p>
               
               <p>
-                Last November, I started building Rexx with Claude Code as my engineering partner. It shipped to the App Store in February.
+                In November 2025, I started building Rexx with Claude Code as my engineering partner. It shipped to the App Store in February 2026, and I&apos;m still shipping updates.
               </p>
               
               <p>
@@ -49,7 +49,7 @@ export function OriginStory() {
               viewport={{ once: true }}
               transition={{ delay: 0.5 }}
             >
-              <p className="text-lg font-medium text-foreground">– Kelli</p>
+              <p className="text-lg font-medium text-foreground">Kelli</p>
             </motion.div>
           </div>
         </motion.div>

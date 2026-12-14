@@ -4,37 +4,45 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Rexx Brand Colors - Warm, friendly, modern */
-  --background: oklch(0.98 0.005 90); /* Soft off-white cream */
-  --foreground: oklch(0.18 0.02 260); /* Deep charcoal with hint of blue */
-  --card: oklch(1 0 0); /* Pure white cards */
-  --card-foreground: oklch(0.18 0.02 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 260);
-  --primary: oklch(0.15 0 0); /* Deep black for CTAs */
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.01 90); /* Warm light cream */
-  --secondary-foreground: oklch(0.18 0.02 260);
-  --muted: oklch(0.94 0.008 90);
-  --muted-foreground: oklch(0.45 0.02 260);
-  --accent: oklch(0.58 0.18 250); /* Rexx Blue #1877F2 */
-  --accent-foreground: oklch(0.99 0 0);
+  /* Rexx brand, mirrored from the iOS app (RexxStyles.swift, 1.0.29) and the fox logo.
+     The app is the source of truth: change a value there first, then here. */
+  --rexx-ink: #1c1c1e;          /* AccentColor: ink for text, selected pills, controls */
+  --rexx-heading: #303030;      /* RexxColors.Text.heading */
+  --rexx-page: #f1f1f0;         /* RexxColors.Surface.page (used inside the phone) */
+  --rexx-paper: #fbf5ec;        /* Site page: warm cream from the fox's chest, not the app's gray */
+  --rexx-card: #fefefe;         /* RexxColors.Surface.card */
+  --rexx-orange: #ff9e10;       /* RexxColors.Brand.orange: primary CTA fill */
+  --rexx-orange-deep: #e68900;  /* RexxColors.Icon.category */
+  --rexx-fox: #ff9900;          /* Logo fur */
+  --rexx-cream: #fff3db;        /* Logo chest */
+  --rexx-brown: #452010;        /* Logo eyes and nose; App Store screenshot backdrop */
+  --rexx-chocolate: #26120a;    /* Site's dark surfaces: the logo brown taken much deeper */
+
+  --background: var(--rexx-paper);
+  --foreground: var(--rexx-ink);
+  --card: var(--rexx-card);
+  --card-foreground: var(--rexx-ink);
+  --popover: var(--rexx-card);
+  --popover-foreground: var(--rexx-ink);
+  --primary: var(--rexx-ink);
+  --primary-foreground: #ffffff;
+  --secondary: #f3eadc;
+  --secondary-foreground: var(--rexx-ink);
+  --muted: #f0e7da;
+  --muted-foreground: #6f655d;
+  --accent: var(--rexx-orange);
+  --accent-foreground: var(--rexx-ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.005 90);
-  --input: oklch(0.92 0.005 90);
-  --ring: oklch(0.58 0.18 250);
-  /* Custom Rexx colors */
-  --rexx-blue: oklch(0.58 0.18 250); /* #1877F2 */
-  --rexx-orange: oklch(0.72 0.16 50); /* Warm orange */
-  --rexx-coral: oklch(0.68 0.18 30); /* Coral accent */
-  --rexx-mint: oklch(0.85 0.1 165); /* Soft mint */
-  --chart-1: oklch(0.58 0.18 250);
-  --chart-2: oklch(0.72 0.16 50);
-  --chart-3: oklch(0.68 0.18 30);
-  --chart-4: oklch(0.85 0.1 165);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.875rem;
+  --border: rgb(69 32 16 / 0.11);
+  --input: rgb(69 32 16 / 0.14);
+  --ring: var(--rexx-orange);
+  --chart-1: var(--rexx-orange);
+  --chart-2: var(--rexx-orange-deep);
+  --chart-3: var(--rexx-brown);
+  --chart-4: var(--rexx-cream);
+  --chart-5: var(--rexx-ink);
+  --radius: 0.75rem; /* CornerRadius.large (12pt) */
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -83,10 +91,18 @@
 @theme inline {
   --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --color-rexx-blue: var(--rexx-blue);
+  --font-display: var(--font-gabarito), 'Gabarito', var(--font-manrope), system-ui, sans-serif;
+  --color-rexx-ink: var(--rexx-ink);
+  --color-rexx-heading: var(--rexx-heading);
+  --color-rexx-page: var(--rexx-page);
+  --color-rexx-paper: var(--rexx-paper);
+  --color-rexx-card: var(--rexx-card);
   --color-rexx-orange: var(--rexx-orange);
-  --color-rexx-coral: var(--rexx-coral);
-  --color-rexx-mint: var(--rexx-mint);
+  --color-rexx-orange-deep: var(--rexx-orange-deep);
+  --color-rexx-fox: var(--rexx-fox);
+  --color-rexx-cream: var(--rexx-cream);
+  --color-rexx-brown: var(--rexx-brown);
+  --color-rexx-chocolate: var(--rexx-chocolate);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
