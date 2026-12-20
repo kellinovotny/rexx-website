@@ -1,10 +1,24 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type MouseEvent } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { RexxMark } from "@/components/rexx-mascot"
 import { APP_STORE_URL } from "@/lib/links"
+
+// The logo links home, but Next.js keeps your scroll position when you're already on
+// that page, so the tap looked dead. Scroll up ourselves. The href stays, so opening
+// it in a new tab still works.
+function scrollToTop(e: MouseEvent<HTMLAnchorElement>) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+  // Drop a leftover #how-its-built, or a refresh would jump back down to it.
+  if (window.location.hash) {
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search)
+  }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })
+}
 
 // Sticky bar, visible from the start: a shade darker than the hero with a hairline
 // edge so it reads as a bar even over the chocolate. It compacts once you scroll.
@@ -51,7 +65,7 @@ export function Navbar() {
           scrolled ? "h-16" : "h-20"
         }`}
       >
-        <Link href="/" className="group flex items-center gap-3" aria-label="Rexx home">
+        <Link href="/" onClick={scrollToTop} className="group flex items-center gap-3" aria-label="Rexx home">
           <RexxMark
             className={`origin-bottom transition-[height,transform] duration-300 group-hover:-rotate-6 ${
               scrolled ? "h-11" : "h-14"
